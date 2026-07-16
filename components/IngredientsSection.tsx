@@ -44,7 +44,7 @@ export default function IngredientsSection() {
 
         <div className="ingredients__grid">
           {ingredients.map((item) => (
-            <div className="ingredients__card" key={item.name}>
+            <div className={`ingredients__card${item.name === "Sandalwood" ? " ingredients__card--sandalwood" : ""}`} key={item.name}>
               <div className="ingredients__card-image">
                 <Image
                   src={item.image}

@@ -23,6 +23,7 @@ const banners = [
     image: "/images/ideal-man-banner.png",
     href: "/ideal-man-perfume/",
     btn: "SHOP NOW",
+    mobileHidden: true,
   },
   {
     label: "EXPLORE OUR TIMELESS ATTAR COLLECTION",
@@ -38,6 +39,7 @@ const banners = [
     href: "/collections/shop/exclusives/",
     btn: "SHOP NOW",
     discount: "DISCOUNT UPTO 15%",
+    mobileHidden: true,
   },
 ];
 
@@ -68,7 +70,7 @@ export default function TrendingSection() {
 
         <div className="trending__grid">
           {banners.map((b, i) => (
-            <div className="trending__card" key={i}>
+            <div className={`trending__card${b.mobileHidden ? " trending__card--mobile-hidden" : ""}`} key={i}>
               <div className="trending__card-bg">
                 <Image
                   src={b.image}

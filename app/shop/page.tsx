@@ -3,7 +3,6 @@ import Header from "@/components/Header";
 import PerfumesHero from "@/components/shop/PerfumesHero";
 import ProductGrid from "@/components/shop/ProductGrid";
 import WhyChooseSection from "@/components/shop/WhyChooseSection";
-import CollectionBanners from "@/components/shop/CollectionBanners";
 import NewsletterSection from "@/components/NewsletterSection";
 import FooterSection from "@/components/FooterSection";
 import type { Metadata } from "next";
@@ -24,7 +23,6 @@ export default async function PerfumesPage() {
       <PerfumesHero />
       <ProductGrid products={products} />
       <WhyChooseSection />
-      <CollectionBanners />
       <NewsletterSection />
       <FooterSection />
     </div>

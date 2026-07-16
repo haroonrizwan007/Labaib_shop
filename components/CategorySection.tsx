@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -21,6 +22,8 @@ const categories = [
 export default function CategorySection() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const snapTimeoutRef = useRef<number | null>(null);
 
   useGSAP(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -34,9 +37,43 @@ export default function CategorySection() {
     });
   }, { scope: sectionRef });
 
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 768px)");
+    const update = () => setIsMobile(media.matches);
+
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile || !scrollRef.current) return;
+
+    const el = scrollRef.current;
+    const setWidth = el.scrollWidth / 3;
+    el.scrollLeft = setWidth;
+
+    const onScroll = () => {
+      if (snapTimeoutRef.current) window.clearTimeout(snapTimeoutRef.current);
+      snapTimeoutRef.current = window.setTimeout(() => {
+        if (el.scrollLeft <= setWidth * 0.5) {
+          el.scrollLeft += setWidth;
+        } else if (el.scrollLeft >= setWidth * 1.5) {
+          el.scrollLeft -= setWidth;
+        }
+      }, 140);
+    };
+
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      if (snapTimeoutRef.current) window.clearTimeout(snapTimeoutRef.current);
+    };
+  }, [isMobile]);
+
   const scroll = (dir: "left" | "right") => {
     if (!scrollRef.current) return;
-    const amount = 180;
+    const amount = isMobile ? 122 : 180;
     scrollRef.current.scrollBy({
       left: dir === "left" ? -amount : amount,
       behavior: "smooth",
@@ -68,12 +105,12 @@ export default function CategorySection() {
             onClick={() => scroll("left")}
             aria-label="Scroll left"
           >
-            &#8249;
+            <ChevronLeft size={20} strokeWidth={2.5} />
           </button>
 
           <div className="categories__grid" ref={scrollRef}>
-            {categories.map((cat) => (
-              <Link href={cat.href} key={cat.name} className="categories__item">
+            {(isMobile ? [...categories, ...categories, ...categories] : categories).map((cat, index) => (
+              <Link href={cat.href} key={`${cat.name}-${index}`} className="categories__item">
                 <div className="categories__circle">
                   <Image
                     src={cat.image}
@@ -93,7 +130,7 @@ export default function CategorySection() {
             onClick={() => scroll("right")}
             aria-label="Scroll right"
           >
-            &#8250;
+            <ChevronRight size={20} strokeWidth={2.5} />
           </button>
         </div>
       </div>

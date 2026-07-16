@@ -16,8 +16,11 @@ import InstagramSection from "@/components/InstagramSection";
 import SignatureScentSection from "@/components/SignatureScentSection";
 import NewsletterSection from "@/components/NewsletterSection";
 import FooterSection from "@/components/FooterSection";
+import { getAllProducts } from "@/lib/products";
 
-export default function Home() {
+export default async function Home() {
+  const products = await getAllProducts();
+
   return (
     <div className="site-wrapper">
       <div className="above-fold">
@@ -29,7 +32,7 @@ export default function Home() {
       <TrendingSection />
       <TrustBadges />
       <StorySection />
-      <FragranceWheel />
+      <FragranceWheel products={products} />
       <RitualSection />
       <IngredientsSection />
       <LookbookSection />

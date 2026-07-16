@@ -80,31 +80,33 @@ export default function FooterSection() {
             </div>
           </div>
 
-          <nav aria-label="Shop">
-            <h3 className="text-[16px] font-extrabold uppercase tracking-[0.08em] text-[#F5F5F5]">Shop</h3>
-            <ul className="mt-8 space-y-6 text-[15px] text-[#BFBFBF]">
-              {shopLinks.map((item) => (
-                <li key={item}>
-                  <Link href="/" className="transition duration-200 ease-out hover:text-[#E0B252]">
-                    {item}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="grid grid-cols-2 gap-8 lg:contents">
+            <nav aria-label="Shop">
+              <h3 className="text-[16px] font-extrabold uppercase tracking-[0.08em] text-[#F5F5F5]">Shop</h3>
+              <ul className="mt-8 space-y-6 text-[15px] text-[#BFBFBF]">
+                {shopLinks.map((item) => (
+                  <li key={item}>
+                    <Link href="/" className="transition duration-200 ease-out hover:text-[#E0B252]">
+                      {item}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <nav aria-label="Discover">
-            <h3 className="text-[16px] font-extrabold uppercase tracking-[0.08em] text-[#F5F5F5]">Discover</h3>
-            <ul className="mt-8 space-y-6 text-[15px] text-[#BFBFBF]">
-              {discoverLinks.map((item) => (
-                <li key={item}>
-                  <Link href="/" className="transition duration-200 ease-out hover:text-[#E0B252]">
-                    {item}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+            <nav aria-label="Discover">
+              <h3 className="text-[16px] font-extrabold uppercase tracking-[0.08em] text-[#F5F5F5]">Discover</h3>
+              <ul className="mt-8 space-y-6 text-[15px] text-[#BFBFBF]">
+                {discoverLinks.map((item) => (
+                  <li key={item}>
+                    <Link href="/" className="transition duration-200 ease-out hover:text-[#E0B252]">
+                      {item}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
 
           <nav aria-label="Support">
             <h3 className="text-[16px] font-extrabold uppercase tracking-[0.08em] text-[#F5F5F5]">Support</h3>
