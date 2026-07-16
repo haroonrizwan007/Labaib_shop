@@ -1,0 +1,85 @@
+old_ar_url,new_ar_url_or_action,type,note
+https://labaib.com/ar/shop/,https://labaib.com/ar/shop/,shop-index,keep shop listing
+https://labaib.com/ar/shop/labaib-nori-marino-perfume/,https://labaib.com/ar/labaib-nori-marino-perfume/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/labaib-ameer-al-oud-perfume/,https://labaib.com/ar/labaib-ameer-al-oud-perfume/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/musky-forest-50ml/,https://labaib.com/ar/musky-forest-50ml/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/blue-oud-6ml/,https://labaib.com/ar/blue-oud-6ml/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/ghilaf-e-kaaba-6ml/,https://labaib.com/ar/ghilaf-e-kaaba-6ml/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/%d9%82%d8%a8%d8%b9%d8%a7%d8%aa-%d9%83%d9%88%d9%81%d9%8a-%d9%85%d8%b2%d9%8a%d8%ac-%d9%85%d9%86-%d8%a7%d9%84%d8%a3%d8%b5%d8%a7%d9%84%d8%a9-%d9%88%d8%a7%d9%84%d8%ad%d8%af%d8%a7%d8%ab/,https://labaib.com/ar/%d9%82%d8%a8%d8%b9%d8%a7%d8%aa-%d9%83%d9%88%d9%81%d9%8a-%d9%85%d8%b2%d9%8a%d8%ac-%d9%85%d9%86-%d8%a7%d9%84%d8%a3%d8%b5%d8%a7%d9%84%d8%a9-%d9%88%d8%a7%d9%84%d8%ad%d8%af%d8%a7%d8%ab/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/%d9%82%d8%a8%d8%b9%d8%a7%d8%aa-%d9%83%d9%88%d9%81%d9%8a-%d9%82%d8%a8%d8%b9%d8%a9-%d8%a3%d9%86%d8%a7%d9%82%d8%a9-%d8%a7%d9%84%d8%b1%d8%ac%d9%84/,https://labaib.com/ar/%d9%82%d8%a8%d8%b9%d8%a7%d8%aa-%d9%83%d9%88%d9%81%d9%8a-%d9%82%d8%a8%d8%b9%d8%a9-%d8%a3%d9%86%d8%a7%d9%82%d8%a9-%d8%a7%d9%84%d8%b1%d8%ac%d9%84/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/attar-combo/,https://labaib.com/ar/attar-combo/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/labaib-signature-perfume/,https://labaib.com/ar/labaib-signature-perfume/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/labaib-rare-pearl-perfume/,https://labaib.com/ar/labaib-rare-pearl-perfume/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/labaib-zarf-perfume/,https://labaib.com/ar/labaib-zarf-perfume/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/%d8%aa%d8%b3%d8%a8%d9%8a%d8%ad-%d8%b0%d9%83%d9%8a-%d8%b2%d9%86-%d9%83%d8%a7%d9%88%d9%86%d8%aa-%d9%85%d8%b3%d8%a8%d8%ad%d8%a9-%d8%b1%d9%82%d9%85%d9%8a%d8%a9/,https://labaib.com/ar/%d8%aa%d8%b3%d8%a8%d9%8a%d8%ad-%d8%b0%d9%83%d9%8a-%d8%b2%d9%86-%d9%83%d8%a7%d9%88%d9%86%d8%aa-%d9%85%d8%b3%d8%a8%d8%ad%d8%a9-%d8%b1%d9%82%d9%85%d9%8a%d8%a9/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/labaib-galaxy-edge-perfume/,https://labaib.com/ar/labaib-galaxy-edge-perfume/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/%d8%aa%d8%b5%d9%85%d9%8a%d9%85-%d9%82%d9%84%d8%a8-%d8%a3%d9%86%d9%8a%d9%82-%d9%84%d9%84%d8%b2%d9%88%d8%ac%d9%8a%d9%86-%d8%a7%d9%84%d9%85%d8%b3%d9%84%d9%85%d9%8a%d9%86-%d8%a3%d8%b3%d9%88/,https://labaib.com/ar/%d8%aa%d8%b5%d9%85%d9%8a%d9%85-%d9%82%d9%84%d8%a8-%d8%a3%d9%86%d9%8a%d9%82-%d9%84%d9%84%d8%b2%d9%88%d8%ac%d9%8a%d9%86-%d8%a7%d9%84%d9%85%d8%b3%d9%84%d9%85%d9%8a%d9%86-%d8%a3%d8%b3%d9%88/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/%d8%ac%d8%a7%d9%86%d9%85%d8%a7%d8%b2-%d8%a5%d9%8a%d9%84%d8%aa-%d9%81%d9%88%d9%85-%d9%81%d9%8a%d9%84%d9%81%d9%8a%d8%aa-%d8%b1%d8%a7%d8%ad%d8%a9-%d9%81%d8%a7%d8%a6%d9%82%d8%a9-%d9%88-%d9%85%d8%aa/,https://labaib.com/ar/%d8%ac%d8%a7%d9%86%d9%85%d8%a7%d8%b2-%d8%a5%d9%8a%d9%84%d8%aa-%d9%81%d9%88%d9%85-%d9%81%d9%8a%d9%84%d9%81%d9%8a%d8%aa-%d8%b1%d8%a7%d8%ad%d8%a9-%d9%81%d8%a7%d8%a6%d9%82%d8%a9-%d9%88-%d9%85%d8%aa/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/elegant-golden-beads-tasbeeh-with-red-accents-and-tassel/,https://labaib.com/ar/elegant-golden-beads-tasbeeh-with-red-accents-and-tassel/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/elegant-black-beads-tasbeeh-with-tassel/,https://labaib.com/ar/elegant-black-beads-tasbeeh-with-tassel/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/%d9%82%d8%a8%d8%b9%d8%a7%d8%aa-%d9%83%d9%88%d9%81%d9%8a-%d8%a3%d8%b3%d9%84%d9%88%d8%a8-%d8%a7%d9%84%d8%ad%d9%8a%d8%a7%d8%a9-%d8%a7%d9%84%d8%b9%d8%b5%d8%b1%d9%8a-%d9%8a%d9%84%d8%aa%d9%82/,https://labaib.com/ar/%d9%82%d8%a8%d8%b9%d8%a7%d8%aa-%d9%83%d9%88%d9%81%d9%8a-%d8%a3%d8%b3%d9%84%d9%88%d8%a8-%d8%a7%d9%84%d8%ad%d9%8a%d8%a7%d8%a9-%d8%a7%d9%84%d8%b9%d8%b5%d8%b1%d9%8a-%d9%8a%d9%84%d8%aa%d9%82/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/%d8%b3%d8%ac%d8%a7%d8%af-%d8%aa%d8%b1%d9%83%d9%8a-%d9%81%d8%a7%d8%ae%d8%b1-%d8%ae%d8%b7-%d8%b0%d9%87%d8%a8%d9%8a/,https://labaib.com/ar/%d8%b3%d8%ac%d8%a7%d8%af-%d8%aa%d8%b1%d9%83%d9%8a-%d9%81%d8%a7%d8%ae%d8%b1-%d8%ae%d8%b7-%d8%b0%d9%87%d8%a8%d9%8a/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/%d8%b3%d8%ac%d8%a7%d8%af%d8%a9-%d8%a7%d9%84%d8%b5%d9%84%d8%a7%d8%a9/,https://labaib.com/ar/%d8%b3%d8%ac%d8%a7%d8%af%d8%a9-%d8%a7%d9%84%d8%b5%d9%84%d8%a7%d8%a9/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/%d8%b3%d8%ac%d8%a7%d8%af-%d8%b5%d9%84%d8%a7%d8%a9-%d9%85%d9%82%d8%a7%d9%85-%d8%a5%d8%a8%d8%b1%d8%a7%d9%87%d9%8a%d9%85-%d9%85%d9%86-%d8%a7%d9%84%d9%81%d9%88%d9%85-%d9%88%d8%a7%d9%84%d9%85%d8%ae%d9%85/,https://labaib.com/ar/%d8%b3%d8%ac%d8%a7%d8%af-%d8%b5%d9%84%d8%a7%d8%a9-%d9%85%d9%82%d8%a7%d9%85-%d8%a5%d8%a8%d8%b1%d8%a7%d9%87%d9%8a%d9%85-%d9%85%d9%86-%d8%a7%d9%84%d9%81%d9%88%d9%85-%d9%88%d8%a7%d9%84%d9%85%d8%ae%d9%85/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/%d8%b3%d8%ac%d8%a7%d8%af%d8%a9-%d8%b5%d9%84%d8%a7%d8%a9-%d9%87%d8%ac%d8%b1%d9%8a-%d8%a3%d8%b3%d9%88%d8%af-%d8%b0%d8%a7%d8%aa-%d8%ae%d9%84%d9%81%d9%8a%d8%a9-%d9%81%d9%88%d9%85-%d9%88%d9%85%d8%ae%d9%85/,https://labaib.com/ar/%d8%b3%d8%ac%d8%a7%d8%af%d8%a9-%d8%b5%d9%84%d8%a7%d8%a9-%d9%87%d8%ac%d8%b1%d9%8a-%d8%a3%d8%b3%d9%88%d8%af-%d8%b0%d8%a7%d8%aa-%d8%ae%d9%84%d9%81%d9%8a%d8%a9-%d9%81%d9%88%d9%85-%d9%88%d9%85%d8%ae%d9%85/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/%d9%82%d8%a8%d8%b9%d8%a7%d8%aa-%d9%83%d9%88%d9%81%d9%8a/,https://labaib.com/ar/%d9%82%d8%a8%d8%b9%d8%a7%d8%aa-%d9%83%d9%88%d9%81%d9%8a/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/premium-handmade-amber-resin-tasbeeh-33-beads/,https://labaib.com/ar/premium-handmade-amber-resin-tasbeeh-33-beads/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/labaib-freshy-fire-perfume/,https://labaib.com/ar/labaib-freshy-fire-perfume/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/mist-combo/,https://labaib.com/ar/mist-combo/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/perfume-combo/,https://labaib.com/ar/perfume-combo/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/labaib-ideal-man-perfume/,https://labaib.com/ar/labaib-ideal-man-perfume/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/labaib-citrus-ace-perfume/,https://labaib.com/ar/labaib-citrus-ace-perfume/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/labaib-mirage-perfume/,https://labaib.com/ar/labaib-mirage-perfume/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/body-mist-50ml/,https://labaib.com/ar/body-mist-50ml/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/labaib-diamond-ace-perfume/,https://labaib.com/ar/labaib-diamond-ace-perfume/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/labaib-hajar-e-aswad-perfume/,https://labaib.com/ar/labaib-hajar-e-aswad-perfume/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/luxury-black-crystal-tasbeeh-with-silver-chain-accents/,https://labaib.com/ar/luxury-black-crystal-tasbeeh-with-silver-chain-accents/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/labaib-premium-box/,https://labaib.com/ar/labaib-premium-box/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/labaib-pack-of-5-perfume-testors/,https://labaib.com/ar/labaib-pack-of-5-perfume-testors/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/labaib-midnight-echo-perfume/,https://labaib.com/ar/labaib-midnight-echo-perfume/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/labaib-the-king-perfume/,https://labaib.com/ar/labaib-the-king-perfume/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/shop/labaib-perfume-testers/,https://labaib.com/ar/labaib-perfume-testers/,product,drop /shop/ segment -> mirror EN root
+https://labaib.com/ar/category/%d8%a7%d9%84%d8%b1%d8%ac%d8%a7%d9%84/,https://labaib.com/ar/collections/shop/%d8%a7%d9%84%d8%b1%d8%ac%d8%a7%d9%84/,product_category,rebase /category/ -> /collections/shop/ to mirror EN
+https://labaib.com/ar/category/%d8%b9%d8%b7%d8%b1/,https://labaib.com/ar/collections/shop/%d8%b9%d8%b7%d8%b1/,product_category,rebase /category/ -> /collections/shop/ to mirror EN
+https://labaib.com/ar/category/%d9%84%d9%84%d8%ac%d9%86%d8%b3%d9%8a%d9%86/,https://labaib.com/ar/collections/shop/%d9%84%d9%84%d8%ac%d9%86%d8%b3%d9%8a%d9%86/,product_category,rebase /category/ -> /collections/shop/ to mirror EN
+https://labaib.com/ar/category/%d8%ad%d8%b5%d8%b1%d9%8a%d8%a7%d8%aa/,https://labaib.com/ar/collections/shop/%d8%ad%d8%b5%d8%b1%d9%8a%d8%a7%d8%aa/,product_category,rebase /category/ -> /collections/shop/ to mirror EN
+https://labaib.com/ar/category/%d8%b9%d9%8a%d9%86%d8%a7%d8%aa-%d8%a7%d9%84%d8%b9%d8%b7%d9%88%d8%b1/,https://labaib.com/ar/collections/shop/%d8%b9%d9%8a%d9%86%d8%a7%d8%aa-%d8%a7%d9%84%d8%b9%d8%b7%d9%88%d8%b1/,product_category,rebase /category/ -> /collections/shop/ to mirror EN
+https://labaib.com/ar/category/%d8%aa%d8%b3%d8%a8%d9%8a%d8%ad/,https://labaib.com/ar/collections/shop/%d8%aa%d8%b3%d8%a8%d9%8a%d8%ad/,product_category,rebase /category/ -> /collections/shop/ to mirror EN
+https://labaib.com/ar/category/%d8%a7%d9%84%d9%86%d8%b3%d8%a7%d8%a1/,https://labaib.com/ar/collections/shop/%d8%a7%d9%84%d9%86%d8%b3%d8%a7%d8%a1/,product_category,rebase /category/ -> /collections/shop/ to mirror EN
+https://labaib.com/ar/category/%d8%b3%d8%ac%d8%a7%d8%af%d8%a9-%d8%a7%d9%84%d8%b5%d9%84%d8%a7%d8%a9/,https://labaib.com/ar/collections/shop/%d8%b3%d8%ac%d8%a7%d8%af%d8%a9-%d8%a7%d9%84%d8%b5%d9%84%d8%a7%d8%a9/,product_category,rebase /category/ -> /collections/shop/ to mirror EN
+https://labaib.com/ar/blog/,https://labaib.com/ar/blog/,blog-index,keep
+https://labaib.com/ar/top-10-signature-scents-for-women-feminine-elegant/,https://labaib.com/ar/blog/top-10-signature-scents-for-women-feminine-elegant/,blog_post,add /blog/ segment -> mirror EN
+https://labaib.com/ar/oud-based-perfumes-for-pakistani-men-why-they-love-it/,https://labaib.com/ar/blog/oud-based-perfumes-for-pakistani-men-why-they-love-it/,blog_post,add /blog/ segment -> mirror EN
+https://labaib.com/ar/best-attar-in-pakistan-a-complete-buyers-guide/,https://labaib.com/ar/blog/best-attar-in-pakistan-a-complete-buyers-guide/,blog_post,add /blog/ segment -> mirror EN
+https://labaib.com/ar/affordable-perfumes-under-pkr-2000-budget-friendly/,https://labaib.com/ar/blog/affordable-perfumes-under-pkr-2000-budget-friendly/,blog_post,add /blog/ segment -> mirror EN
+https://labaib.com/ar/long-lasting-perfumes-for-summer-and-winter-in-pakistan/,https://labaib.com/ar/blog/long-lasting-perfumes-for-summer-and-winter-in-pakistan/,blog_post,add /blog/ segment -> mirror EN
+https://labaib.com/ar/best-perfumes-for-women-in-pakistan-2025/,https://labaib.com/ar/blog/best-perfumes-for-women-in-pakistan-2025/,blog_post,add /blog/ segment -> mirror EN
+https://labaib.com/ar/best-perfumes-for-men-in-pakistan-2025/,https://labaib.com/ar/blog/best-perfumes-for-men-in-pakistan-2025/,blog_post,add /blog/ segment -> mirror EN
+https://labaib.com/ar/best-winter-fragrances-for-men-2024/,https://labaib.com/ar/blog/best-winter-fragrances-for-men-2024/,blog_post,add /blog/ segment -> mirror EN
+https://labaib.com/ar/labaib-perfume-iconic-luxury-scents-in-2024/,https://labaib.com/ar/blog/labaib-perfume-iconic-luxury-scents-in-2024/,blog_post,add /blog/ segment -> mirror EN
+https://labaib.com/ar/best-winter-fragrances-for-men-2024-by-labaib-perfume/,https://labaib.com/ar/blog/best-winter-fragrances-for-men-2024-by-labaib-perfume/,blog_post,add /blog/ segment -> mirror EN
+https://labaib.com/ar/try-labaib-perfumes-for-the-initial-luxury-scent-2024/,https://labaib.com/ar/blog/try-labaib-perfumes-for-the-initial-luxury-scent-2024/,blog_post,add /blog/ segment -> mirror EN
+https://labaib.com/ar/,https://labaib.com/ar/,page,keep unchanged
+https://labaib.com/ar/promotions/,https://labaib.com/ar/promotions/,page,keep unchanged
+https://labaib.com/ar/shop/,https://labaib.com/ar/shop/,page,keep unchanged
+https://labaib.com/ar/video/,https://labaib.com/ar/video/,page,keep unchanged
+https://labaib.com/ar/khurram1/,https://labaib.com/ar/khurram1/,page,keep unchanged
+https://labaib.com/ar/delivery/,https://labaib.com/ar/delivery/,page,keep unchanged
+https://labaib.com/ar/contact-us-2/,https://labaib.com/ar/contact-us-2/,page,keep unchanged
+https://labaib.com/ar/about-us/,https://labaib.com/ar/about-us/,page,keep unchanged
+https://labaib.com/ar/store-locations/,https://labaib.com/ar/store-locations/,page,keep unchanged
+https://labaib.com/ar/terms-conditions/,https://labaib.com/ar/terms-conditions/,page,keep unchanged
+https://labaib.com/ar/refund_returns/,https://labaib.com/ar/refund_returns/,page,keep unchanged
+https://labaib.com/ar/privacy-policy/,https://labaib.com/ar/privacy-policy/,page,keep unchanged
+https://labaib.com/ar/portfolio/,410,portfolio,theme demo content -> 410 Gone
+https://labaib.com/ar/portfolio/portfolio-11/,410,portfolio,theme demo content -> 410 Gone
+https://labaib.com/ar/portfolio/portfolio-10/,410,portfolio,theme demo content -> 410 Gone
+https://labaib.com/ar/portfolio/portfolio-9/,410,portfolio,theme demo content -> 410 Gone
+https://labaib.com/ar/portfolio/portfolio-8/,410,portfolio,theme demo content -> 410 Gone
+https://labaib.com/ar/portfolio/portfolio-7/,410,portfolio,theme demo content -> 410 Gone
+https://labaib.com/ar/portfolio/portfolio-6/,410,portfolio,theme demo content -> 410 Gone
+https://labaib.com/ar/portfolio/portfolio-5/,410,portfolio,theme demo content -> 410 Gone
+https://labaib.com/ar/portfolio/portfolio-4/,410,portfolio,theme demo content -> 410 Gone
+https://labaib.com/ar/portfolio/portfolio-3/,410,portfolio,theme demo content -> 410 Gone
+https://labaib.com/ar/portfolio/portfolio-2/,410,portfolio,theme demo content -> 410 Gone
+https://labaib.com/ar/portfolio/portfolio-1/,410,portfolio,theme demo content -> 410 Gone

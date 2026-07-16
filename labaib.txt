@@ -1,0 +1,29 @@
+Done. I crawled all 15 of your sitemaps (EN + AR) and built a full migration runbook plus three working CSVs.
+The headline you need to act on before migrating anything: your WordPress is compromised. Of ~233 unique English blog URLs, only 2 are real Labaib content — the rest (~230) are casino/gambling/pharma spam in a dozen languages, plus 14 spam categories (casino, apk, numeric junk like 222/7/111). Your EN post sitemaps are also corrupted (601 entries, only 233 unique). If you migrate "everything in the sitemap," you copy the infection onto your clean new platform and likely keep whatever Google penalty it's causing.
+The good news: your products (104 EN + 40 AR), categories, and pages are all clean and use flat slug patterns that map almost 1:1 onto the Next.js App Router. And your 11 Arabic blog posts are genuine (perfume guides — I noticed your pricing is PKR, so you're Pakistan-focused, which matters for your hreflang/country targeting).
+What's in the deliverables:
+
+The report — full audit, the spam finding and how to clean it, complete URL inventory, the EN-vs-AR slug patterns and their inconsistencies (e.g. EN categories use /collections/shop/ but AR uses /ar/category/), the exact Next.js routing map to preserve every slug, redirect strategy (410 for spam, not 301), the headless WordPress architecture, hreflang fixes, sitemaps/robots, Product schema, and a phased launch runbook.
+REDIRECT_MAP.csv — every legit URL, old → new (swap in your domain), ready to drive your config and a pre-launch 200-check.
+FULL_INVENTORY.csv — every URL typed with a keep/remove/review decision.
+SPAM_BLOCKLIST.csv — your delete list for WordPress + source for the 410 middleware.
+
+Two things to flag for your judgment: there are ~44 "review" blog URLs that look like spam but should be checked against your backlink data (Ahrefs/GSC) before you 410 them, in case one holds a real link — and a few test pages (/khurram1/, /page-builder/, /only-image-issu/) to confirm before launch.
+Want me to generate the actual next.config.js redirects file and the middleware.ts 410 handler pre-populated from these CSVs, or the sitemap.ts with hreflang pairs?Labaib seo migration audit reportDocument · MD DownloadRedirect mapTable · CSV DownloadFull inventoryTable · CSV DownloadSpam blocklistTable · CSV DownloadDownload allYou said: we can update and fix arabic version beacause arabic one has not been taken care so far but we can't chanve main versionwe can update and fix arabic version beacause arabic one has not been taken care so far but we can't chanve main version06:59Claude responded: Good — that actually simplifies things and opens up the right opportunity.Discerning distinct URL patterns between Arabic and English versionsDiscerning distinct URL patterns between Arabic and English versionsGood — that actually simplifies things and opens up the right opportunity. Let me check exactly what the Arabic slugs currently look like before recommending the new structure, since that determines the best approach.Documenting Arabic strategy and identifying core issuesDocumenting Arabic strategy and identifying core issuesThat changes the picture in a useful way — and the crawl just revealed why. Your Arabic URLs are genuinely messy and inconsistent, so being free to fix them is a real win. Let me show you what's there and generate the new structure + redirect map.Architected Arabic restructure strategy with redirect mapping and slug resolutionArchitected Arabic restructure strategy with redirect mapping and slug resolutionThat constraint actually plays to your advantage, because the crawl shows the Arabic store is genuinely inconsistent and worth fixing.
+What's wrong with Arabic right now:
+
+Products sit at /ar/shop/{slug}/ — but English products are at the root /{slug}/. They don't mirror.
+Categories use /ar/category/... while English uses /collections/shop/... — completely different base.
+Blog posts are at /ar/{slug}/ with no /blog/ segment, so they collide with the page namespace.
+Slugs are mixed (some English like labaib-nori-marino-perfume, some Arabic like قبعات-كوفي-مزيج).
+The 11 "Arabic" blog posts are actually English content under /ar/, and there are 12 fake WoodMart portfolio demo pages.
+
+The fix — make Arabic a pure mirror of English: the rule becomes Arabic URL = /ar + (English path). That means four changes: drop /shop/ from product URLs, rebase categories to /ar/collections/shop/, add /blog/ to posts, and 410 the portfolio demos. Pages stay put. This makes both stores structurally identical, which makes hreflang and routing trivial to maintain.
+One thing I want to flag clearly: even though Arabic "wasn't taken care of," those old Arabic URLs are still indexed, so you still need to 301 every old → new. The risk is low, but it costs nothing and keeps dead URLs out of Google's index. All 84 Arabic URLs are mapped in AR_REDIRECT_MAP.csv.
+Two decisions that are genuinely yours to make:
+
+Slug language — launch by keeping each product's current slug string and only fixing the path (zero content work), then convert descriptive slugs to Arabic gradually afterward if you want real Arabic-search visibility.
+Is /ar/ a true Arabic store or a secondary catalog? Right now it's mostly English text on a prefix. The bigger SEO lever for Arabic isn't the URLs — it's translating the actual content (titles, descriptions, posts). The structure I've given supports either path.
+
+A subtle but important point for your dev team: because the slugs differ between EN and AR, you can't build hreflang pairs by string manipulation — the EN↔AR pairing has to come from the WordPress translation link (WPML/Polylang), so make sure your GraphQL/REST layer exposes that relationship.
+Want me to generate the actual middleware.ts that reads both redirect maps (EN 410 spam list + AR 301 restructure) and the app/ar/sitemap.ts with CMS-sourced hreflang pairs?
