@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useCartStore } from "@/lib/cartStore";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -17,6 +18,11 @@ const navLinks = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const cartCount = useCartStore((state) =>
+    state.items.reduce((sum, item) => sum + item.qty, 0)
+  );
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (menuOpen) {
@@ -85,7 +91,7 @@ export default function Header() {
               Account
             </button>
 
-            <button className="header__action header__action--cart">
+            <Link href="/cart" className="header__action header__action--cart">
               <span className="header__cart-badge">
                 <svg
                   viewBox="0 0 24 24"
@@ -99,10 +105,12 @@ export default function Header() {
                   <line x1="3" y1="6" x2="21" y2="6" />
                   <path d="M16 10a4 4 0 0 1-8 0" />
                 </svg>
-                <span className="header__cart-count">2</span>
+                {mounted && cartCount > 0 && (
+                  <span className="header__cart-count">{cartCount}</span>
+                )}
               </span>
               Cart
-            </button>
+            </Link>
           </div>
         </header>
       </div>

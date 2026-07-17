@@ -6,7 +6,10 @@ import WhyChooseSection from "@/components/shop/WhyChooseSection";
 import NewsletterSection from "@/components/NewsletterSection";
 import FooterSection from "@/components/FooterSection";
 import type { Metadata } from "next";
-import { getAllProducts } from "@/lib/products";
+import { getProducts, getAllCategories } from "@/lib/products";
+import { PERFUME_PRODUCTS } from "@/data/perfumes";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Perfumes | Labaib - Premium Fragrances",
@@ -15,13 +18,32 @@ export const metadata: Metadata = {
 };
 
 export default async function PerfumesPage() {
-  const products = await getAllProducts();
+  let initialProducts = PERFUME_PRODUCTS.slice(0, 12);
+  let initialTotal = PERFUME_PRODUCTS.length;
+  let categories = [] as Awaited<ReturnType<typeof getAllCategories>>;
+
+  try {
+    const [productsResult, catsResult] = await Promise.all([
+      getProducts({ perPage: 12, page: 1 }),
+      getAllCategories(),
+    ]);
+    initialProducts = productsResult.products;
+    initialTotal = productsResult.total;
+    categories = catsResult;
+  } catch {
+    // Graceful fallback: static data already assigned above
+  }
+
   return (
     <div className="site-wrapper">
       <TopBar />
       <Header />
       <PerfumesHero />
-      <ProductGrid products={products} />
+      <ProductGrid
+        initialProducts={initialProducts}
+        initialTotal={initialTotal}
+        categories={categories}
+      />
       <WhyChooseSection />
       <NewsletterSection />
       <FooterSection />

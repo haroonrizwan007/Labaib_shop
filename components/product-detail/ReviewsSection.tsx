@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { Product } from "@/data/perfumes";
+import type { Product } from "@/lib/products";
 
 export default function ReviewsSection({ product }: { product: Product }) {
   const distribution = [5, 4, 3, 2, 1].map((stars) => ({ stars, percent: stars === 5 ? Math.min(100, Math.round(product.rating / 5 * 100)) : stars === 4 ? 8 : 2 }));

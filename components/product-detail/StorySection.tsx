@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { Product } from "@/data/perfumes";
+import type { Product } from "@/lib/products";
 
 export default function StorySection({ product }: { product: Product }) {
   return (

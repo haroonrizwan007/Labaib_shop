@@ -2,51 +2,47 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import type { WCCategory } from "@/lib/products";
 
-const categories = [
-  "All Products",
-  "Attar",
-  "Perfume",
-  "Oud",
-  "Musk",
-  "Rose",
-  "Body Oils",
-  "Mabthooth",
-  "Hair Mist",
-];
+export interface ActiveCategory { id: number | null; name: string }
 
 interface FilterSidebarProps {
-  activeCategory: string;
-  onCategoryChange: (category: string) => void;
+  categories: WCCategory[];
+  activeCategory: ActiveCategory;
+  onCategoryChange: (cat: ActiveCategory) => void;
   isOpen: boolean;
   onClose: () => void;
 }
 
 function SidebarContent({
+  categories,
   activeCategory,
   onCategoryChange,
   onClose,
 }: {
-  activeCategory: string;
-  onCategoryChange: (cat: string) => void;
+  categories: WCCategory[];
+  activeCategory: ActiveCategory;
+  onCategoryChange: (cat: ActiveCategory) => void;
   onClose: () => void;
 }) {
   const [sortOpen, setSortOpen] = useState(false);
 
+  const allOption: ActiveCategory = { id: null, name: "All Products" };
+  const list = [allOption, ...categories.map((c) => ({ id: c.id, name: c.name }))];
+
   return (
     <div className="flex flex-col">
-      {/* CATEGORIES heading */}
       <p className="text-[11px] font-black uppercase tracking-[2px] text-[#111] mb-4">
         CATEGORIES
       </p>
 
-      {/* Category list */}
       <div className="rounded-[8px] overflow-hidden">
         <ul className="flex flex-col">
-          {categories.map((cat, i) => {
-            const isActive = activeCategory === cat;
+          {list.map((cat, i) => {
+            const isActive =
+              activeCategory.id === cat.id && activeCategory.name === cat.name;
             return (
-              <li key={cat}>
+              <li key={cat.id ?? "all"}>
                 <button
                   onClick={() => {
                     onCategoryChange(cat);
@@ -59,7 +55,7 @@ function SidebarContent({
                   }`}
                   style={{ animationDelay: `${i * 40}ms` }}
                 >
-                  {cat}
+                  {cat.name}
                 </button>
               </li>
             );
@@ -67,7 +63,7 @@ function SidebarContent({
         </ul>
       </div>
 
-      {/* SORT BY — outlined style */}
+      {/* SORT BY */}
       <div className="mt-7">
         <p className="text-[11px] font-black uppercase tracking-[2px] text-[#111] mb-3">
           SORT BY
@@ -100,22 +96,18 @@ function SidebarContent({
                 transition={{ duration: 0.16 }}
                 className="absolute z-20 top-[calc(100%+4px)] left-0 right-0 bg-white border border-[#E5E5E5] rounded-[6px] shadow-lg overflow-hidden"
               >
-                {[
-                  "Featured",
-                  "Price: Low to High",
-                  "Price: High to Low",
-                  "Newest",
-                  "Best Rating",
-                ].map((opt) => (
-                  <li key={opt}>
-                    <button
-                      className="w-full text-left px-4 py-2.5 text-[13px] text-[#333] hover:bg-[#FDF8EE] hover:text-[#E0B252] transition-colors"
-                      onClick={() => setSortOpen(false)}
-                    >
-                      {opt}
-                    </button>
-                  </li>
-                ))}
+                {["Featured", "Price: Low to High", "Price: High to Low", "Newest", "Best Rating"].map(
+                  (opt) => (
+                    <li key={opt}>
+                      <button
+                        className="w-full text-left px-4 py-2.5 text-[13px] text-[#333] hover:bg-[#FDF8EE] hover:text-[#E0B252] transition-colors"
+                        onClick={() => setSortOpen(false)}
+                      >
+                        {opt}
+                      </button>
+                    </li>
+                  )
+                )}
               </motion.ul>
             )}
           </AnimatePresence>
@@ -126,6 +118,7 @@ function SidebarContent({
 }
 
 export default function FilterSidebar({
+  categories,
   activeCategory,
   onCategoryChange,
   isOpen,
@@ -133,9 +126,10 @@ export default function FilterSidebar({
 }: FilterSidebarProps) {
   return (
     <>
-      {/* Desktop sidebar — always visible on lg+ */}
+      {/* Desktop sidebar */}
       <aside className="hidden lg:block w-[200px] flex-shrink-0 pt-1">
         <SidebarContent
+          categories={categories}
           activeCategory={activeCategory}
           onCategoryChange={onCategoryChange}
           onClose={onClose}
@@ -187,6 +181,7 @@ export default function FilterSidebar({
                 </button>
               </div>
               <SidebarContent
+                categories={categories}
                 activeCategory={activeCategory}
                 onCategoryChange={onCategoryChange}
                 onClose={onClose}

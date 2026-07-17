@@ -1,33 +1,70 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import FilterSidebar from "./FilterSidebar";
+import FilterSidebar, { type ActiveCategory } from "./FilterSidebar";
 import ProductCard from "./ProductCard";
-import type { Product } from "@/data/perfumes";
+import type { Product, WCCategory } from "@/lib/products";
 
 const ITEMS_PER_PAGE = 12;
 
-export default function ProductGrid({ products }: { products: Product[] }) {
-  const [activeCategory, setActiveCategory] = useState("All Products");
+export default function ProductGrid({
+  initialProducts,
+  initialTotal,
+  categories,
+}: {
+  initialProducts: Product[];
+  initialTotal: number;
+  categories: WCCategory[];
+}) {
+  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [total, setTotal] = useState(initialTotal);
+  const [activeCategory, setActiveCategory] = useState<ActiveCategory>({
+    id: null,
+    name: "All Products",
+  });
   const [currentPage, setCurrentPage] = useState(1);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
 
-  const filtered =
-    activeCategory === "All Products"
-      ? products
-      : products.filter((p) => p.category === activeCategory);
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
-  const paged = filtered.slice(
-    (currentPage - 1) * ITEMS_PER_PAGE,
-    currentPage * ITEMS_PER_PAGE
+  const fetchProducts = useCallback(
+    async (catId: number | null, page: number) => {
+      setLoading(true);
+      setError(false);
+      try {
+        const params = new URLSearchParams({
+          page: String(page),
+          per_page: String(ITEMS_PER_PAGE),
+        });
+        if (catId) params.set("category_id", String(catId));
+        const res = await fetch(`/api/products/?${params}`);
+        if (!res.ok) throw new Error("Fetch failed");
+        const data = await res.json();
+        setProducts(data.products);
+        setTotal(data.total);
+      } catch {
+        setError(true);
+      } finally {
+        setLoading(false);
+      }
+    },
+    []
   );
 
-  function handleCategoryChange(cat: string) {
+  function handleCategoryChange(cat: ActiveCategory) {
     setActiveCategory(cat);
     setCurrentPage(1);
+    fetchProducts(cat.id, 1);
   }
+
+  function handlePageChange(page: number) {
+    setCurrentPage(page);
+    fetchProducts(activeCategory.id, page);
+    window.scrollTo({ top: 400, behavior: "smooth" });
+  }
+
+  const totalPages = Math.max(1, Math.ceil(total / ITEMS_PER_PAGE));
 
   return (
     <section className="bg-white">
@@ -38,13 +75,7 @@ export default function ProductGrid({ products }: { products: Product[] }) {
             onClick={() => setSidebarOpen(true)}
             className="flex items-center gap-2 border border-[#CCCCCC] text-[#333] text-[12px] font-bold uppercase tracking-[1px] px-4 py-2.5 rounded-[6px] hover:border-[#E0B252] hover:text-[#E0B252] transition-colors"
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="w-4 h-4"
-            >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4">
               <line x1="4" y1="6" x2="20" y2="6" />
               <line x1="4" y1="12" x2="16" y2="12" />
               <line x1="4" y1="18" x2="12" y2="18" />
@@ -52,59 +83,61 @@ export default function ProductGrid({ products }: { products: Product[] }) {
             Filters
           </button>
           <p className="text-[13px] text-[#666]">
-            Showing{" "}
-            <span className="font-semibold text-[#111]">{filtered.length}</span>{" "}
-            products
+            <span className="font-semibold text-[#111]">{total}</span> products
           </p>
         </div>
 
         <div className="flex gap-8 lg:gap-10">
-          {/* Sidebar */}
           <FilterSidebar
+            categories={categories}
             activeCategory={activeCategory}
             onCategoryChange={handleCategoryChange}
             isOpen={sidebarOpen}
             onClose={() => setSidebarOpen(false)}
           />
 
-          {/* Main */}
           <div className="flex-1 min-w-0">
             {/* Desktop count */}
             <p className="hidden lg:block text-[13px] text-[#666] mb-6">
-              Showing{" "}
-              <span className="font-semibold text-[#111]">{filtered.length}</span>{" "}
-              products
+              <span className="font-semibold text-[#111]">{total}</span> products
             </p>
+
+            {/* Error state */}
+            {error && (
+              <p className="text-center text-[14px] text-red-500 py-8">
+                Failed to load products. Please try again.
+              </p>
+            )}
 
             {/* Grid */}
             <AnimatePresence mode="wait">
               <motion.div
-                key={activeCategory + currentPage}
+                key={activeCategory.name + currentPage}
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                animate={{ opacity: loading ? 0.4 : 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.22 }}
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
               >
-                {paged.length > 0 ? (
-                  paged.map((product, i) => (
+                {!error && products.length > 0 ? (
+                  products.map((product, i) => (
                     <ProductCard key={product.id} {...product} index={i} />
                   ))
-                ) : (
+                ) : !error ? (
                   <p className="col-span-3 text-center text-[14px] text-[#888] py-16">
                     No products found in this category.
                   </p>
-                )}
+                ) : null}
               </motion.div>
             </AnimatePresence>
 
-            {/* Pagination — dynamic: auto-generates pages from product count */}
+            {/* Pagination */}
             {totalPages > 1 && (
               <div className="flex items-center justify-center gap-3 mt-10">
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
                   <motion.button
                     key={page}
-                    onClick={() => setCurrentPage(page)}
+                    onClick={() => handlePageChange(page)}
                     whileHover={{ scale: 1.08 }}
                     whileTap={{ scale: 0.95 }}
                     className={`w-10 h-10 flex items-center justify-center rounded-full text-[13px] font-bold border transition-all duration-200 ${
@@ -117,7 +150,7 @@ export default function ProductGrid({ products }: { products: Product[] }) {
                   </motion.button>
                 ))}
                 <motion.button
-                  onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
+                  onClick={() => handlePageChange(Math.min(currentPage + 1, totalPages))}
                   whileHover={{ x: 3, scale: 1.06 }}
                   whileTap={{ scale: 0.94 }}
                   disabled={currentPage === totalPages}

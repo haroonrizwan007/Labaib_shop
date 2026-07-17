@@ -2,7 +2,8 @@
 
 import { Heart, Minus, Plus, ShoppingBag, Gift, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
-import type { Product } from "@/data/perfumes";
+import type { Product } from "@/lib/products";
+import { useCartStore } from "@/lib/cartStore";
 
 function Stars({ rating }: { rating: number }) {
   return <span className="tracking-[2px] text-[#D9A93F]" aria-label={`${rating} out of 5 stars`}>{[1,2,3,4,5].map(n => n <= Math.round(rating) ? "★" : "☆")}</span>;
@@ -13,9 +14,23 @@ export default function ProductInfo({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
   const [gift, setGift] = useState(false);
   const [wishlist, setWishlist] = useState(false);
+  const [added, setAdded] = useState(false);
   const unitPrice = product.sizes[sizeIndex]?.price ?? product.price;
   const total = useMemo(() => unitPrice * quantity, [unitPrice, quantity]);
   const installment = Math.ceil(total / 3);
+  const addItem = useCartStore((state) => state.addItem);
+
+  function handleAddToCart() {
+    addItem({
+      id: product.id,
+      name: product.name,
+      price: unitPrice,
+      image: product.image,
+      qty: quantity,
+    });
+    setAdded(true);
+    setTimeout(() => setAdded(false), 2000);
+  }
 
   return (
     <div className="pt-2 text-[#151515] lg:pl-4">
@@ -37,7 +52,7 @@ export default function ProductInfo({ product }: { product: Product }) {
       <button onClick={() => setGift(v => !v)} aria-pressed={gift} className="mt-5 flex w-full items-center gap-3 rounded-xl bg-[#FBF7ED] p-4 text-left"><span className="rounded-full bg-[#DFAF40] p-2"><Gift size={16}/></span><span className="flex-1"><b className="block text-xs">Order as a Gift</b><small className="text-[#888]">Add gift wrapping and a personal message</small></span><span className={`relative h-6 w-11 rounded-full transition ${gift ? "bg-[#D9A93F]" : "bg-[#DDD]"}`}><span className={`absolute top-1 h-4 w-4 rounded-full bg-white transition ${gift ? "left-6" : "left-1"}`}/></span></button>
 
       <div className="mt-4 flex items-center gap-3 rounded-xl bg-[#FBF7ED] p-4 text-xs"><span className="rounded bg-[#7A2CE1] px-2 py-1 font-bold text-white">baadmay</span><b>Pay in 3 installments of Rs. {installment.toLocaleString()}</b></div>
-      <div className="mt-4 flex gap-2"><button className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#E0B252] px-5 py-4 text-[11px] font-black uppercase tracking-wide transition hover:bg-[#D4A33E]"><ShoppingBag size={15}/> Add to Cart — PKR {total.toLocaleString()}</button><button onClick={() => setWishlist(v => !v)} aria-label="Toggle wishlist" aria-pressed={wishlist} className="rounded-xl border border-[#E5D7B7] px-4 text-[#D4A33E]"><Heart size={21} fill={wishlist ? "currentColor" : "none"}/></button></div>
+      <div className="mt-4 flex gap-2"><button onClick={handleAddToCart} className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-4 text-[11px] font-black uppercase tracking-wide transition ${added ? "bg-green-500 text-white" : "bg-[#E0B252] hover:bg-[#D4A33E] text-black"}`}><ShoppingBag size={15}/> {added ? "Added to Cart!" : `Add to Cart — PKR ${total.toLocaleString()}`}</button><button onClick={() => setWishlist(v => !v)} aria-label="Toggle wishlist" aria-pressed={wishlist} className="rounded-xl border border-[#E5D7B7] px-4 text-[#D4A33E]"><Heart size={21} fill={wishlist ? "currentColor" : "none"}/></button></div>
       <div className="mt-4 flex gap-3 rounded-xl bg-[#FBF7ED] p-4"><Sparkles size={17} className="mt-0.5 shrink-0 text-[#D4A33E]"/><div><b className="text-[10px] uppercase tracking-wider text-[#C99B34]">How to use</b><p className="mt-1 text-[11px] leading-5 text-[#888]">Gently mist onto pulse points: wrists, neck and behind the ears. Avoid rubbing to preserve the scent layers.</p></div></div>
     </div>
   );
