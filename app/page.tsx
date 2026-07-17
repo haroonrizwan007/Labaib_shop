@@ -16,10 +16,15 @@ import InstagramSection from "@/components/InstagramSection";
 import SignatureScentSection from "@/components/SignatureScentSection";
 import NewsletterSection from "@/components/NewsletterSection";
 import FooterSection from "@/components/FooterSection";
-import { getAllProducts } from "@/lib/products";
+import { getAllProducts, getProductsByCategory } from "@/lib/products";
+
+export const revalidate = 3600;
 
 export default async function Home() {
-  const products = await getAllProducts();
+  const [products, { products: lookbookProducts }] = await Promise.all([
+    getAllProducts(),
+    getProductsByCategory("abaya", 1, 3).catch(() => ({ products: [], total: 0, category: undefined })),
+  ]);
 
   return (
     <div className="site-wrapper">
@@ -35,7 +40,7 @@ export default async function Home() {
       <FragranceWheel products={products} />
       <RitualSection />
       <IngredientsSection />
-      <LookbookSection />
+      <LookbookSection products={lookbookProducts} />
       <PremiumBoxSection />
       <VisitOutletSection />
       <GiftBoxSection />

@@ -5,6 +5,13 @@ import ProductCard from "@/components/shop/ProductCard";
 import type { Product } from "@/lib/products";
 
 const tabs = ["Woody", "Floral", "Oriental", "Fresh"] as const;
+
+// Only fragrance products appear in the wheel (exclude clothing/accessories)
+const FRAGRANCE_CATEGORIES = new Set([
+  "Attar", "Perfume", "Men", "Women", "Exclusives",
+  "Unisex", "Testers", "Musk", "Rose", "Oud",
+  "Mabthooth", "Body Oils", "Hair Mist",
+]);
 type Tab = (typeof tabs)[number];
 
 type Props = {
@@ -12,7 +19,7 @@ type Props = {
 };
 
 export default function FragranceWheel({ products }: Props) {
-  const [activeTab, setActiveTab] = useState<Tab>("Fresh");
+  const [activeTab, setActiveTab] = useState<Tab>("Woody");
   const [isMobile, setIsMobile] = useState(false);
   const mobileTabsRef = useRef<HTMLDivElement>(null);
   const loopLockRef = useRef(false);
@@ -91,7 +98,11 @@ export default function FragranceWheel({ products }: Props) {
   const visibleProducts = useMemo(
     () =>
       products
-        .filter((product) => product.scentFamily === activeTab)
+        .filter(
+          (product) =>
+            FRAGRANCE_CATEGORIES.has(product.category) &&
+            product.scentFamily === activeTab,
+        )
         .slice(0, 8),
     [activeTab, products],
   );

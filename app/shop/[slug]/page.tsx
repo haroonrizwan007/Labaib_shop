@@ -13,6 +13,8 @@ import ReviewsSection from "@/components/product-detail/ReviewsSection";
 import RelatedProducts from "@/components/product-detail/RelatedProducts";
 import { getAllProducts, getProductBySlug } from "@/lib/products";
 
+export const revalidate = 60;
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {

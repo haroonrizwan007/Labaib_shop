@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import CartToast from "@/components/CartToast";
 
 export const metadata: Metadata = {
   title: "Labaib - Premium Fragrances & Abayas",
@@ -20,7 +21,10 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <CartToast />
+        {children}
+      </body>
     </html>
   );
 }

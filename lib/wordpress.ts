@@ -1,6 +1,4 @@
-const WC_URL = (process.env.WOOCOMMERCE_URL || "").replace(/\/$/, "");
-const WC_KEY = process.env.WOOCOMMERCE_CONSUMER_KEY || "";
-const WC_SECRET = process.env.WOOCOMMERCE_CONSUMER_SECRET || "";
+import WooCommerceRestApi from "@woocommerce/woocommerce-rest-api";
 
 export interface WCFetchResult<T> {
   data: T;
@@ -8,34 +6,46 @@ export interface WCFetchResult<T> {
   totalPages: number;
 }
 
-export async function wcFetch<T>(
-  path: string,
-  params: Record<string, string | number> = {},
-  revalidate = 60
-): Promise<WCFetchResult<T>> {
-  if (!WC_URL || !WC_KEY || !WC_SECRET) {
+let _api: WooCommerceRestApi | null = null;
+
+function getApi(): WooCommerceRestApi {
+  if (_api) return _api;
+
+  const url = process.env.WOOCOMMERCE_URL;
+  const consumerKey = process.env.WOOCOMMERCE_CONSUMER_KEY;
+  const consumerSecret = process.env.WOOCOMMERCE_CONSUMER_SECRET;
+
+  if (!url || !consumerKey || !consumerSecret) {
+    console.error(
+      "[WC] Missing env vars — URL:", url ? "✓" : "✗",
+      "KEY:", consumerKey ? "✓" : "✗",
+      "SECRET:", consumerSecret ? "✓" : "✗"
+    );
     throw new Error("WooCommerce environment variables are not configured");
   }
 
-  const url = new URL(`${WC_URL}/wp-json/wc/v3/${path}`);
-  url.searchParams.set("consumer_key", WC_KEY);
-  url.searchParams.set("consumer_secret", WC_SECRET);
-  for (const [k, v] of Object.entries(params)) {
-    if (v !== undefined && v !== null && v !== "") {
-      url.searchParams.set(k, String(v));
-    }
-  }
+  _api = new WooCommerceRestApi({
+    url,
+    consumerKey,
+    consumerSecret,
+    version: "wc/v3",
+    queryStringAuth: true,
+  });
 
-  const res = await fetch(url.toString(), { next: { revalidate } });
-  if (!res.ok) {
-    throw new Error(
-      `WooCommerce API error: ${res.status} ${res.statusText} — ${path}`
-    );
-  }
+  return _api;
+}
 
-  const data = (await res.json()) as T;
-  const total = parseInt(res.headers.get("X-WP-Total") || "0", 10);
-  const totalPages = parseInt(res.headers.get("X-WP-TotalPages") || "1", 10);
+export async function wcFetch<T>(
+  path: string,
+  params: Record<string, string | number> = {}
+): Promise<WCFetchResult<T>> {
+  const api = getApi();
+  console.log(`[WC] Fetching: ${path}`);
 
-  return { data, total, totalPages };
+  const response = await api.get(path, params);
+
+  const total = parseInt(response.headers["x-wp-total"] ?? "0", 10);
+  const totalPages = parseInt(response.headers["x-wp-totalpages"] ?? "1", 10);
+
+  return { data: response.data as T, total, totalPages };
 }

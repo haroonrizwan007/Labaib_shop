@@ -6,8 +6,7 @@ import WhyChooseSection from "@/components/shop/WhyChooseSection";
 import NewsletterSection from "@/components/NewsletterSection";
 import FooterSection from "@/components/FooterSection";
 import type { Metadata } from "next";
-import { getProducts, getAllCategories } from "@/lib/products";
-import { PERFUME_PRODUCTS } from "@/data/perfumes";
+import { getProducts, getAllCategories, type Product, type WCCategory } from "@/lib/products";
 
 export const revalidate = 60;
 
@@ -18,9 +17,9 @@ export const metadata: Metadata = {
 };
 
 export default async function PerfumesPage() {
-  let initialProducts = PERFUME_PRODUCTS.slice(0, 12);
-  let initialTotal = PERFUME_PRODUCTS.length;
-  let categories = [] as Awaited<ReturnType<typeof getAllCategories>>;
+  let initialProducts: Product[] = [];
+  let initialTotal = 0;
+  let categories: WCCategory[] = [];
 
   try {
     const [productsResult, catsResult] = await Promise.all([
@@ -30,8 +29,8 @@ export default async function PerfumesPage() {
     initialProducts = productsResult.products;
     initialTotal = productsResult.total;
     categories = catsResult;
-  } catch {
-    // Graceful fallback: static data already assigned above
+  } catch (err) {
+    console.error("[Shop] WooCommerce fetch failed:", err);
   }
 
   return (

@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { wcFetch } from "@/lib/wordpress";
 import {
   PERFUME_PRODUCTS,
@@ -55,7 +56,8 @@ const DEFAULT_REVIEWS: ProductReview[] = [
 
 // ── HTML → plain text ─────────────────────────────────────────────────────────
 
-function stripHtml(html: string): string {
+function stripHtml(html: string | null | undefined): string {
+  if (!html) return "";
   return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }
 
@@ -85,7 +87,25 @@ function mapProduct(wc: WCProduct): Product {
     stripHtml(wc.description || wc.short_description) ||
     `${wc.name} — a premium fragrance crafted for effortless everyday wear.`;
 
-  const scentFamily = (getMeta("scent_family") as ScentFamily) || "Woody";
+  const CATEGORY_SCENT: Partial<Record<string, ScentFamily>> = {
+    Attar: "Oriental",
+    Men: "Fresh",
+    Women: "Floral",
+    Exclusives: "Floral",
+    Unisex: "Woody",
+    Perfume: "Woody",
+    Testers: "Fresh",
+    Musk: "Woody",
+    Rose: "Floral",
+    Oud: "Oriental",
+    Mabthooth: "Oriental",
+    "Body Oils": "Fresh",
+    "Hair Mist": "Fresh",
+  };
+  const scentFamily: ScentFamily =
+    (getMeta("scent_family") as ScentFamily) ||
+    CATEGORY_SCENT[category] ||
+    "Woody";
 
   return {
     id: wc.id,
@@ -123,67 +143,143 @@ function mapProduct(wc: WCProduct): Product {
 
 // ── Public API ────────────────────────────────────────────────────────────────
 
+const LIST_FIELDS = [
+  "id", "slug", "name", "price", "regular_price", "sale_price",
+  "images", "categories", "rating_count", "average_rating", "meta_data",
+  "description", "short_description",
+].join(",");
+
 export interface GetProductsOptions {
   categoryId?: number;
   page?: number;
   perPage?: number;
 }
 
-/** Paginated products with WooCommerce total count for real pagination. */
-export async function getProducts(
-  options: GetProductsOptions = {}
-): Promise<{ products: Product[]; total: number }> {
-  const params: Record<string, string | number> = {
-    per_page: options.perPage ?? 12,
-    page: options.page ?? 1,
-    status: "publish",
-  };
-  if (options.categoryId) params.category = options.categoryId;
+const CACHE_TTL = 60; // seconds
 
-  const { data, total } = await wcFetch<WCProduct[]>("products", params);
-  return { products: data.map(mapProduct), total };
-}
+/** Paginated products — cached 60 s. */
+export const getProducts = unstable_cache(
+  async (options: GetProductsOptions = {}): Promise<{ products: Product[]; total: number }> => {
+    const params: Record<string, string | number> = {
+      per_page: options.perPage ?? 12,
+      page: options.page ?? 1,
+      status: "publish",
+      _fields: LIST_FIELDS,
+    };
+    if (options.categoryId) params.category = options.categoryId;
+    const { data, total } = await wcFetch<WCProduct[]>("products", params);
+    return { products: data.map(mapProduct), total };
+  },
+  ["wc-products"],
+  { revalidate: CACHE_TTL }
+);
 
-/** All products (for generateStaticParams, related products, etc.).
- *  Falls back to static data if WooCommerce is unavailable. */
-export async function getAllProducts(): Promise<Product[]> {
-  try {
-    const { products } = await getProducts({ perPage: 100, page: 1 });
-    return products;
-  } catch {
-    return PERFUME_PRODUCTS;
-  }
-}
+/** All categories — cached 60 s. */
+export const getAllCategories = unstable_cache(
+  async (): Promise<WCCategory[]> => {
+    try {
+      const { data } = await wcFetch<WCCategory[]>("products/categories", {
+        per_page: 100,
+        hide_empty: 1,
+      });
+      return (data as WCCategory[]).filter(
+        (cat) => cat.slug !== "uncategorized" && cat.count > 0
+      );
+    } catch {
+      const names = [...new Set(PERFUME_PRODUCTS.map((p) => p.category))];
+      return names.map((name, i) => ({
+        id: i + 1,
+        name,
+        slug: name.toLowerCase().replace(/\s+/g, "-"),
+        count: PERFUME_PRODUCTS.filter((p) => p.category === name).length,
+      }));
+    }
+  },
+  ["wc-categories"],
+  { revalidate: CACHE_TTL }
+);
 
-/** Single product by slug. Returns undefined if not found or on error. */
-export async function getProductBySlug(slug: string): Promise<Product | undefined> {
-  try {
-    const { data } = await wcFetch<WCProduct[]>("products", { slug, status: "publish" });
-    return data[0] ? mapProduct(data[0]) : undefined;
-  } catch {
-    // Fallback: check static data
-    return PERFUME_PRODUCTS.find((p) => p.slug === slug);
-  }
-}
+/** Single category by slug — cached 60 s. */
+export const getCategoryBySlug = unstable_cache(
+  async (slug: string): Promise<WCCategory | undefined> => {
+    try {
+      const { data } = await wcFetch<WCCategory[]>("products/categories", { slug });
+      return (data as WCCategory[])[0];
+    } catch {
+      return undefined;
+    }
+  },
+  ["wc-category-slug"],
+  { revalidate: CACHE_TTL }
+);
 
-/** All WooCommerce product categories (excluding Uncategorized). */
-export async function getAllCategories(): Promise<WCCategory[]> {
-  try {
-    const { data } = await wcFetch<WCCategory[]>("products/categories", {
-      per_page: 100,
-      hide_empty: 1,
-    });
-    return (data as WCCategory[]).filter(
-      (cat) => cat.slug !== "uncategorized" && cat.count > 0
-    );
-  } catch {
-    // Fallback: derive categories from static data
-    const names = [...new Set(PERFUME_PRODUCTS.map((p) => p.category))];
-    return names.map((name, i) => ({
-      id: i + 1,
-      name,
-      slug: name.toLowerCase().replace(/\s+/g, "-"),
-      count: PERFUME_PRODUCTS.filter((p) => p.category === name).length,
-    }));
-  }
-}
+/** Single product by slug — cached 60 s. */
+export const getProductBySlug = unstable_cache(
+  async (slug: string): Promise<Product | undefined> => {
+    try {
+      const { data } = await wcFetch<WCProduct[]>("products", { slug, status: "publish" });
+      return data[0] ? mapProduct(data[0]) : undefined;
+    } catch {
+      return PERFUME_PRODUCTS.find((p) => p.slug === slug);
+    }
+  },
+  ["wc-product-slug"],
+  { revalidate: CACHE_TTL }
+);
+
+/** All products — cached 60 s. Falls back to static data if WC unavailable. */
+export const getAllProducts = unstable_cache(
+  async (): Promise<Product[]> => {
+    try {
+      const { products } = await getProducts({ perPage: 100, page: 1 });
+      return products;
+    } catch {
+      return PERFUME_PRODUCTS;
+    }
+  },
+  ["wc-all-products"],
+  { revalidate: CACHE_TTL }
+);
+
+/** Products by category slug — cached 60 s. */
+export const getProductsByCategory = unstable_cache(
+  async (
+    slug: string,
+    page = 1,
+    perPage = 12
+  ): Promise<{ products: Product[]; total: number; category: WCCategory | undefined }> => {
+    const category = await getCategoryBySlug(slug);
+    if (!category) return { products: [], total: 0, category: undefined };
+    const { products, total } = await getProducts({ categoryId: category.id, page, perPage });
+    return { products, total, category };
+  },
+  ["wc-products-by-category"],
+  { revalidate: CACHE_TTL }
+);
+
+/** 3 related products for product detail — cached 60 s. */
+export const getRelatedProducts = unstable_cache(
+  async (currentSlug: string, categoryName: string): Promise<Product[]> => {
+    try {
+      const allCats = await getAllCategories();
+      const cat = allCats.find((c) => c.name === categoryName);
+
+      const { products: sameCat } = await getProducts({
+        categoryId: cat?.id,
+        perPage: 5,
+      });
+      const filtered = sameCat.filter((p) => p.slug !== currentSlug);
+      if (filtered.length >= 3) return filtered.slice(0, 3);
+
+      const { products: general } = await getProducts({ perPage: 6, page: 2 });
+      const extra = general.filter(
+        (p) => p.slug !== currentSlug && !filtered.some((f) => f.id === p.id)
+      );
+      return [...filtered, ...extra].slice(0, 3);
+    } catch {
+      return [];
+    }
+  },
+  ["wc-related-products"],
+  { revalidate: CACHE_TTL }
+);

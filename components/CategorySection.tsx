@@ -11,12 +11,12 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const categories = [
-  { name: "Tasbeeh", image: "/images/cat-tasbeeh.png", href: "/collections/shop/tasbeeh/" },
-  { name: "Janamaaz", image: "/images/cat-janamaaz.png", href: "/collections/shop/janamaz/" },
-  { name: "Men", image: "/images/cat-men.png", href: "/collections/shop/perfume-for-men/" },
-  { name: "Women", image: "/images/cat-women.png", href: "/collections/shop/perfume-for-women/" },
-  { name: "Abaya", image: "/images/cat-abaya.png", href: "/collections/shop/abaya/" },
-  { name: "Attar", image: "/images/cat-attar.png", href: "/collections/shop/attar/" },
+  { name: "Tasbeeh", image: "/images/cat-tasbeeh.png", href: "/category/tasbeeh" },
+  { name: "Janamaaz", image: "/images/cat-janamaaz.png", href: "/category/janamaz" },
+  { name: "Men", image: "/images/cat-men.png", href: "/category/perfume-for-men" },
+  { name: "Women", image: "/images/cat-women.png", href: "/category/perfume-for-women" },
+  { name: "Abaya", image: "/images/cat-abaya.png", href: "/category/abaya" },
+  { name: "Attar", image: "/images/cat-attar.png", href: "/category/attar" },
 ];
 
 export default function CategorySection() {

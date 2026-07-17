@@ -12,17 +12,18 @@ export default function ProductGrid({
   initialProducts,
   initialTotal,
   categories,
+  initialCategory,
 }: {
   initialProducts: Product[];
   initialTotal: number;
   categories: WCCategory[];
+  initialCategory?: ActiveCategory;
 }) {
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [total, setTotal] = useState(initialTotal);
-  const [activeCategory, setActiveCategory] = useState<ActiveCategory>({
-    id: null,
-    name: "All Products",
-  });
+  const [activeCategory, setActiveCategory] = useState<ActiveCategory>(
+    initialCategory ?? { id: null, name: "All Products" }
+  );
   const [currentPage, setCurrentPage] = useState(1);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -41,10 +42,14 @@ export default function ProductGrid({
         const res = await fetch(`/api/products/?${params}`);
         if (!res.ok) throw new Error("Fetch failed");
         const data = await res.json();
-        setProducts(data.products);
-        setTotal(data.total);
+        if (data.products) {
+          setProducts(data.products);
+          setTotal(data.total);
+        }
+        setError(false);
       } catch {
         setError(true);
+        // keep existing products visible — don't clear them
       } finally {
         setLoading(false);
       }
@@ -102,10 +107,10 @@ export default function ProductGrid({
               <span className="font-semibold text-[#111]">{total}</span> products
             </p>
 
-            {/* Error state */}
+            {/* Error state — subtle, products still show below */}
             {error && (
-              <p className="text-center text-[14px] text-red-500 py-8">
-                Failed to load products. Please try again.
+              <p className="text-center text-[11px] text-[#AAA] mb-4">
+                Live products unavailable — showing cached results.
               </p>
             )}
 
@@ -119,15 +124,15 @@ export default function ProductGrid({
                 transition={{ duration: 0.22 }}
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
               >
-                {!error && products.length > 0 ? (
+                {products.length > 0 ? (
                   products.map((product, i) => (
                     <ProductCard key={product.id} {...product} index={i} />
                   ))
-                ) : !error ? (
+                ) : (
                   <p className="col-span-3 text-center text-[14px] text-[#888] py-16">
                     No products found in this category.
                   </p>
-                ) : null}
+                )}
               </motion.div>
             </AnimatePresence>
 

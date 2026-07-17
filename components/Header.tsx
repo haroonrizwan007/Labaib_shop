@@ -8,12 +8,12 @@ import { useCartStore } from "@/lib/cartStore";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Shop", href: "/shop" },
-  { label: "Attars", href: "/collections/shop/attar/" },
-  { label: "Perfumes", href: "/collections/shop/perfume-for-men/" },
-  { label: "Abayas", href: "/collections/shop/abaya/" },
-  { label: "Tasbeeh & Janamaaz", href: "/collections/shop/tasbeeh/" },
-  { label: "Gift Boxes", href: "/labaib-premium-box/" },
-  { label: "Reward", href: "/promotions/" },
+  { label: "Attars", href: "/category/attar" },
+  { label: "Perfumes", href: "/category/perfume-for-men" },
+  { label: "Abayas", href: "/category/abaya" },
+  { label: "Tasbeeh & Janamaaz", href: "/category/tasbeeh" },
+  { label: "Gift Boxes", href: "/category/exclusives" },
+  { label: "Reward", href: "/shop" },
 ];
 
 export default function Header() {

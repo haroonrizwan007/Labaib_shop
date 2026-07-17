@@ -3,7 +3,22 @@
     "allow": [
       "Bash(npm install:*)",
       "Bash(npx next:*)",
-      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3001/)"
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3001/)",
+      "Bash(curl -s \"http://localhost:3000/api/products?per_page=3\")",
+      "Bash(curl -s \"http://localhost:3000/api/products/?per_page=3\")",
+      "Bash(curl -s \"http://localhost:3000/api/products/?category_id=&per_page=2&page=1\")",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(f''''Total: {d[\"\"total\"\"]}, First product: {d[\"\"products\"\"][0][\"\"name\"\"] if d[\"\"products\"\"] else \"\"none\"\"}''''\\)\")",
+      "Bash(xxd .gitignore)",
+      "Bash(xxd D:/labaib/lib/wordpress.ts)",
+      "Bash(printf '# dependencies\\\\nnode_modules/\\\\n\\\\n# next.js\\\\n.next/\\\\nout/\\\\n\\\\n# temp browser profiles\\\\n.tmp-chrome/\\\\n.tmp-edge/\\\\n\\\\n# build\\\\ndist/\\\\nbuild/\\\\n\\\\n# env\\\\n.env\\\\n.env.local\\\\n.env.development.local\\\\n.env.test.local\\\\n.env.production.local\\\\n\\\\n# misc\\\\n*.pem\\\\n.DS_Store\\\\n*.tsbuildinfo\\\\n')",
+      "Bash(xxd D:/labaib/.gitignore)",
+      "Bash(curl -s \"http://localhost:3000/api/products/?per_page=100\")",
+      "Bash(python -c \":*)",
+      "Bash(curl -s \"https://labaib.com/wp-json/wc/v3/products/categories?consumer_key=ck_751e5c312dce9af16ec04d0d7467f5cbb575769f&consumer_secret=cs_8a622995806aab2e83ac7e7bd01ccab06ce6bdff&per_page=100&hide_empty=1\")",
+      "Bash(npx tsc:*)",
+      "Bash(curl -s \"http://localhost:3003/api/products/?per_page=30\")",
+      "Bash(curl -s \"http://localhost:3003/api/products/?per_page=100\")",
+      "Bash(curl:*)"
     ]
   }
 }
